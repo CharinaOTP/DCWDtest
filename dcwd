@@ -1,0 +1,16 @@
+describe('Davao Water Portal Login Test', () => {
+  it('should login successfully', () => {
+
+    cy.visit('https://myportal.davao-water.gov.ph/apps/#/')
+
+    cy.get('input[name="username"]').type(Cypress.env('USERNAME'))
+    cy.get('input[name="password"]').type(Cypress.env('PASSWORD'), { log: false })
+
+    cy.get('button').contains('Sign In').click()
+
+    // Validate successful login
+    cy.url().should('not.include', 'login')
+    cy.contains('Dashboard', { timeout: 10000 }).should('be.visible')
+
+  })
+})
